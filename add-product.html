@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Item - SecondHand</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Styling custom radio cards for product condition */
+    .condition-selector input[type="radio"] {
+      display: none;
+    }
+    .condition-selector label {
+      display: block;
+      padding: 1rem;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .condition-selector input[type="radio"]:checked + label {
+      border-color: var(--primary-glow);
+      background: rgba(99, 102, 241, 0.1);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Page Main Content -->
+  <main class="flex-grow-1 py-5">
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="glass-card p-4 p-sm-5 animated-fade-in">
+            
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold text-white mb-1"><i class="bi bi-tag text-primary me-2"></i>Post New Listing</h2>
+              <p class="text-muted small">Advertise your item to other students on campus. Fill in product details carefully.</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="handlePostProduct(event)">
+              
+              <!-- Product Title -->
+              <div class="mb-4">
+                <label for="productTitle" class="form-label text-muted small fw-bold">Product Title</label>
+                <input type="text" class="form-control form-control-glass" id="productTitle" placeholder="e.g. 21-Speed Mountain Bike, Calculus 101 Book" required>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <!-- Category Select -->
+                <div class="col-12 col-md-6">
+                  <label for="productCategory" class="form-label text-muted small fw-bold">Category</label>
+                  <select class="form-select form-control-glass form-select-glass text-muted" id="productCategory" required>
+                    <option value="" selected disabled>Select Category</option>
+                    <option value="books">Books & Notes</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="furniture">Furniture</option>
+                    <option value="stationery">Stationery</option>
+                    <option value="sports">Sports & Outdoors</option>
+                    <option value="others">Others</option>
+                  </select>
+                </div>
+
+                <!-- Price Prepend -->
+                <div class="col-12 col-md-6">
+                  <label for="productPrice" class="form-label text-muted small fw-bold">Price (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-transparent border-glass text-muted">₹</span>
+                    <input type="number" step="1" min="0" class="form-control form-control-glass" id="productPrice" placeholder="0" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Condition Custom Selectors -->
+              <div class="mb-4">
+                <label class="form-label text-muted small fw-bold mb-2">Product Condition</label>
+                <div class="row g-2 condition-selector">
+                  <div class="col-6 col-sm-3">
+                    <input type="radio" name="productCondition" id="condRadioNew" value="new" required>
+                    <label for="condRadioNew" class="text-muted small">Brand New</label>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <input type="radio" name="productCondition" id="condRadioLikeNew" value="likenew">
+                    <label for="condRadioLikeNew" class="text-muted small">Like New</label>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <input type="radio" name="productCondition" id="condRadioGood" value="good" checked>
+                    <label for="condRadioGood" class="text-muted small">Good</label>
+                  </div>
+                  <div class="col-6 col-sm-3">
+                    <input type="radio" name="productCondition" id="condRadioFair" value="fair">
+                    <label for="condRadioFair" class="text-muted small">Fair / Used</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="mb-4">
+                <label for="productDesc" class="form-label text-muted small fw-bold">Description</label>
+                <textarea class="form-control form-control-glass" id="productDesc" rows="5" placeholder="Provide details about the item e.g. age, model, minor defects, where you want to trade on campus..." required></textarea>
+              </div>
+
+              <!-- File Upload with Drag & Drop styling -->
+              <div class="mb-4">
+                <label class="form-label text-muted small fw-bold mb-2">Upload Product Image</label>
+                <div class="p-4 bg-black-25 border border-dashed border-glass rounded-3 text-center" style="border-style: dashed !important;">
+                  <i class="bi bi-cloud-arrow-up text-primary display-6 mb-2"></i>
+                  <p class="text-muted small mb-3">Drag & drop your product image file, or browse files</p>
+                  <label for="productImage" class="btn btn-outline-glass rounded-pill px-4 btn-sm cursor-pointer">
+                    Browse Files
+                  </label>
+                  <input type="file" id="productImage" class="d-none" accept="image/*" required>
+                </div>
+                
+                <!-- Live Image Preview Container -->
+                <div class="mt-3 d-none" id="imagePreviewContainer">
+                  <span class="text-muted-dark small d-block mb-1">Image Preview:</span>
+                  <div class="rounded-3 overflow-hidden border border-glass" style="max-width: 250px;">
+                    <img src="" id="imagePreview" class="img-fluid w-100" alt="Preview Image">
+                  </div>
+                </div>
+              </div>
+
+              <hr class="border-glass my-4">
+
+              <!-- Action buttons -->
+              <div class="d-flex justify-content-end gap-3">
+                <a href="marketplace.html" class="btn btn-outline-glass rounded-pill px-4 py-2.5">Cancel</a>
+                <button type="submit" class="btn btn-gradient rounded-pill px-5 py-2.5">
+                  <i class="bi bi-cloud-plus me-1"></i> Post Listing
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Bootstrap & Custom JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

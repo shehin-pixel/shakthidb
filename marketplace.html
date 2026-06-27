@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace - SecondHand</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Page Header -->
+  <header class="page-hero pb-3">
+    <div class="hero-glow-1"></div>
+    <div class="container py-4">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <h1 class="text-white fw-bold mb-1">Campus Marketplace</h1>
+          <p class="text-muted mb-0">Browse through hundreds of items posted by fellow classmates.</p>
+        </div>
+        <div class="col-md-6 mt-3 mt-md-0">
+          <!-- Search Bar -->
+          <div class="input-group glass-card p-1">
+            <span class="input-group-text bg-transparent border-0 text-muted fs-5"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control bg-transparent border-0 text-white" placeholder="Search for books, laptops, cycles..." aria-label="Search items">
+            <button class="btn btn-gradient rounded-pill px-4" type="button">Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Marketplace Grid Content -->
+  <main class="container mb-5">
+    <div class="row g-4">
+      
+      <!-- Filters Sidebar (col-lg-3) -->
+      <aside class="col-12 col-lg-3">
+        <div class="glass-card p-4 sticky-lg-top" style="top: 100px; z-index: 10;">
+          <div class="d-flex align-items-center justify-content-between mb-4">
+            <h5 class="text-white fw-bold mb-0 d-flex align-items-center">
+              <i class="bi bi-sliders me-2 text-primary"></i> Filters
+            </h5>
+            <button class="btn btn-sm btn-outline-glass border-0 text-muted-dark p-1 small" onclick="window.location.reload()"><i class="bi bi-arrow-clockwise"></i> Clear</button>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="mb-4">
+            <label class="form-label text-muted small fw-bold mb-2">Category</label>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catBooks" checked>
+                <label class="form-check-label text-muted small" for="catBooks">Books & Notes</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catElectronics" checked>
+                <label class="form-check-label text-muted small" for="catElectronics">Electronics</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catFurniture">
+                <label class="form-check-label text-muted small" for="catFurniture">Furniture</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catStationery">
+                <label class="form-check-label text-muted small" for="catStationery">Stationery</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catSports">
+                <label class="form-check-label text-muted small" for="catSports">Sports & Outdoors</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="catOthers">
+                <label class="form-check-label text-muted small" for="catOthers">Others</label>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-glass my-3">
+
+          <!-- Price Filter -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label for="priceRange" class="form-label text-muted small fw-bold mb-0">Max Budget</label>
+              <span id="priceValue" class="badge bg-secondary-subtle text-primary border border-primary-subtle fw-bold">₹15,000</span>
+            </div>
+            <input type="range" class="form-range" min="100" max="80000" step="100" value="15000" id="priceRange">
+            <div class="d-flex justify-content-between text-muted-dark small" style="font-size:0.75rem">
+              <span>₹100</span>
+              <span>₹80,000+</span>
+            </div>
+          </div>
+
+          <hr class="border-glass my-3">
+
+          <!-- Product Condition Filter -->
+          <div class="mb-4">
+            <label class="form-label text-muted small fw-bold mb-2">Condition</label>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="condNew" checked>
+                <label class="form-check-label text-muted small" for="condNew">Brand New</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="condLikeNew" checked>
+                <label class="form-check-label text-muted small" for="condLikeNew">Like New</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="condGood" checked>
+                <label class="form-check-label text-muted small" for="condGood">Good Condition</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input bg-transparent border-glass" type="checkbox" id="condFair">
+                <label class="form-check-label text-muted small" for="condFair">Fair / Well Used</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apply Filter Button -->
+          <button type="button" class="btn btn-gradient w-100 rounded-pill py-2 text-center" onclick="showToast('Filters Applied', 'Product grid updated accordingly.', 'info')">
+            <i class="bi bi-funnel"></i> Apply Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Products Grid Section (col-lg-9) -->
+      <section class="col-12 col-lg-9">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 text-muted small px-2">
+          <div>Showing <span class="text-white fw-bold">1 - 6</span> of <span class="text-white fw-bold">48</span> results</div>
+          <div class="d-flex align-items-center gap-2">
+            <span>Sort by:</span>
+            <select class="form-select bg-transparent border-glass text-muted small py-1" style="width: auto;" onchange="showToast('Sorting Grid', 'Sorting order updated.', 'info')">
+              <option value="newest">Newest First</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="popular">Most Wishlisted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!-- Card 1 (Books) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="1">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="Organic Chemistry Book">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Books</span>
+                  <span class="badge bg-success-subtle text-success badge-condition">Like New</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="Organic Chemistry (Wade, 9th Ed)">Organic Chemistry (Wade, 9th Ed)</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹1,200</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>John D.</div>
+                </div>
+                <a href="product.html?id=1" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 (Electronics) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="2">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="HP EliteBook">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Electronics</span>
+                  <span class="badge bg-warning-subtle text-warning badge-condition">Good</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="HP EliteBook 14' Laptop">HP EliteBook 14" Laptop</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹18,500</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>Sarah M.</div>
+                </div>
+                <a href="product.html?id=2" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 (Furniture) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="5">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="Study Desk">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Furniture</span>
+                  <span class="badge bg-warning-subtle text-warning badge-condition">Good</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="Dorm Room Wooden Study Desk">Wooden Study Desk</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹2,500</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>Mark P.</div>
+                </div>
+                <a href="product.html?id=5" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 (Stationery) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="6">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="Wacom Drawing Tablet">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Stationery</span>
+                  <span class="badge bg-success-subtle text-success badge-condition">New</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="Wacom Intuos Drawing Tablet">Wacom Drawing Tablet</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹4,500</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>Emma F.</div>
+                </div>
+                <a href="product.html?id=6" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 (Sports) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="3">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="Mountain Bike">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Sports</span>
+                  <span class="badge bg-danger-subtle text-danger badge-condition">Fair</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="21-Speed Mountain Bike">21-Speed Mountain Bike</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹4,200</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>Liam K.</div>
+                </div>
+                <a href="product.html?id=3" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 (Others) -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="glass-card product-card p-2">
+              <div class="wishlist-btn-overlay" data-product-id="7">
+                <i class="bi bi-heart"></i>
+              </div>
+              <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400&h=300" class="product-image" alt="Sony Headphones">
+              </div>
+              <div class="p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-secondary-subtle text-primary border border-primary-subtle text-xs rounded-pill">Others</span>
+                  <span class="badge bg-success-subtle text-success badge-condition">Like New</span>
+                </div>
+                <h5 class="text-white text-truncate mb-1" title="Sony WH-1000XM4 Noise Canceling Headphones">Sony Headphones XM4</h5>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="product-price-tag">₹11,999</div>
+                  <div class="text-muted small"><i class="bi bi-person me-1"></i>Nate T.</div>
+                </div>
+                <a href="product.html?id=7" class="btn btn-outline-glass w-100 rounded-pill py-2 text-center fs-7">
+                  <i class="bi bi-eye me-1"></i> View Details
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination Section -->
+        <nav class="mt-5 d-flex justify-content-center">
+          <ul class="pagination pagination-sm bg-transparent gap-2 mb-0">
+            <li class="page-item disabled">
+              <a class="page-link glass-card border-glass text-muted rounded-circle d-flex align-items-center justify-content-center" href="#" style="width:36px; height:36px;"><i class="bi bi-chevron-left"></i></a>
+            </li>
+            <li class="page-item active">
+              <a class="page-link glass-card border-glass text-white rounded-circle d-flex align-items-center justify-content-center" href="#" style="width:36px; height:36px; background:var(--accent-gradient)">1</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link glass-card border-glass text-muted rounded-circle d-flex align-items-center justify-content-center" href="#" style="width:36px; height:36px;">2</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link glass-card border-glass text-muted rounded-circle d-flex align-items-center justify-content-center" href="#" style="width:36px; height:36px;">3</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link glass-card border-glass text-muted rounded-circle d-flex align-items-center justify-content-center" href="#" style="width:36px; height:36px;"><i class="bi bi-chevron-right"></i></a>
+            </li>
+          </ul>
+        </nav>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Bootstrap & Custom JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
